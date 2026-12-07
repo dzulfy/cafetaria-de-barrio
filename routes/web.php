@@ -13,7 +13,6 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PengeluaranController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StorageFileController;
-use App\Http\Controllers\SyncController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -128,7 +127,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 Route::middleware(['auth', 'role:kasir,admin'])->prefix('kasir')->name('kasir.')->group(function () {
     Route::get('/', [OrderController::class, 'index'])->name('index');
     Route::get('/riwayat', [OrderController::class, 'history'])->name('riwayat');
-    Route::get('/sinkron', [SyncController::class, 'index'])->name('sinkron');
 });
 
 // Shortcut route to kasir tablet
@@ -150,18 +148,6 @@ Route::prefix('orders')->name('orders.')->group(function () {
         Route::post('/{order}/reject', [OrderController::class, 'reject'])->name('reject');
         Route::post('/{order}/pay', [OrderController::class, 'pay'])->name('pay');
     });
-});
-
-// Sinkron top-level route
-Route::get('/sinkron', [SyncController::class, 'index'])->name('sinkron');
-
-// Offline Sync API
-Route::prefix('sync')->name('sync.')->group(function () {
-    Route::get('/status', [SyncController::class, 'index'])->name('status');
-    Route::post('/now', [SyncController::class, 'syncNow'])->name('now');
-    Route::post('/retry-failed', [SyncController::class, 'retryFailed'])->name('retry');
-    Route::post('/toggle-connection', [SyncController::class, 'toggleConnection'])->name('toggle');
-    Route::post('/add-offline', [SyncController::class, 'addOfflineItem'])->name('add');
 });
 
 // Pelanggan routes

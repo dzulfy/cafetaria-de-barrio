@@ -202,27 +202,6 @@ CREATE TABLE `pengeluaran` (
   CONSTRAINT `pengeluaran_pengguna_id_foreign` FOREIGN KEY (`pengguna_id`) REFERENCES `pengguna` (`id`) ON DELETE RESTRICT
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-DROP TABLE IF EXISTS `sync_queues`;
-CREATE TABLE `sync_queues` (
-  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `local_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `short_id` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `order_id` bigint unsigned DEFAULT NULL,
-  `order_payload` json DEFAULT NULL,
-  `total_amount` int unsigned NOT NULL DEFAULT '0',
-  `description` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Menunggu koneksi',
-  `status` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
-  `attempts` int unsigned NOT NULL DEFAULT '0',
-  `last_attempt_at` timestamp NULL DEFAULT NULL,
-  `synced_at` timestamp NULL DEFAULT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `sync_queues_local_id_unique` (`local_id`),
-  KEY `sync_queues_order_id_foreign` (`order_id`),
-  CONSTRAINT `sync_queues_order_id_foreign` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
 DROP TABLE IF EXISTS `sessions`;
 CREATE TABLE `sessions` (
   `id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -333,7 +312,6 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (23, '2026_11_23_070326_create_cafe_tables_table', 1),
 (24, '2026_11_23_071037_add_pelanggan_to_peran_enum_in_pengguna_table', 1),
 (25, '2026_11_26_000001_add_kategori_to_pengeluaran_table', 1),
-(26, '2026_11_26_103232_create_sync_queues_table', 1),
 (27, '2026_11_27_000001_add_user_id_to_sessions_table', 1),
 (28, '2026_11_27_120259_add_midtrans_columns_to_orders_table', 1),
 (29, '2026_11_27_153826_create_guest_sessions_table', 1),

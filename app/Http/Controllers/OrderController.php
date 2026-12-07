@@ -7,7 +7,6 @@ use App\Models\Category;
 use App\Models\Menu;
 use App\Models\Order;
 use App\Models\OrderItem;
-use App\Models\SyncQueue;
 use App\Services\GuestSessionService;
 use App\Services\MidtransService;
 use Carbon\Carbon;
@@ -53,30 +52,7 @@ class OrderController extends Controller
             ?? $orders->firstWhere('status', 'menunggu')
             ?? $orders->first();
 
-        $syncQueue = SyncQueue::whereIn('status', ['pending', 'failed'])
-            ->orderBy('created_at', 'asc')
-            ->get();
-        $menungguCount = SyncQueue::where('status', 'pending')->count();
-        $gagalCount = SyncQueue::where('status', 'failed')->count();
-        $syncedTodayCount = SyncQueue::where('status', 'synced')
-            ->whereDate('synced_at', Carbon::today())
-            ->count();
-        $lastSyncedRecord = SyncQueue::where('status', 'synced')
-            ->whereNotNull('synced_at')
-            ->orderBy('synced_at', 'desc')
-            ->first();
-        $terakhirSinkron = $lastSyncedRecord ? $lastSyncedRecord->synced_at->format('H.i') : '19.12';
-
-        $syncStats = [
-            'menunggu' => $menungguCount,
-            'gagal' => $gagalCount,
-            'synced_today' => $syncedTodayCount,
-            'terakhir_sinkron' => $terakhirSinkron,
-            'total_menunggu' => $menungguCount + $gagalCount,
-            'is_offline' => session()->get('is_offline', true),
-        ];
-
-        return view('kasir.index', compact('orders', 'counts', 'categories', 'tables', 'selectedOrder', 'syncQueue', 'syncStats'));
+        return view('kasir.index', compact('orders', 'counts', 'categories', 'tables', 'selectedOrder'));
     }
 
     /**
