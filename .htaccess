@@ -1,0 +1,21 @@
+Options -Indexes
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "(^\.(env|git|htaccess)|^artisan$|^composer\.(json|lock)$|^package(-lock)?\.json$|^vite\.config\.js$|\.(sql|log|md)$)">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct web access to Laravel internals & sensitive files
+    # Note: Allow /storage/menus/... (and other public storage paths) to reach Laravel's StorageFileController
+    RewriteRule ^(\.env|\.git|app|bootstrap|config|database|resources|routes|vendor)(/|$) - [F,L,NC]
+    RewriteRule ^storage/(app|framework|logs)(/|$) - [F,L,NC]
+    RewriteRule ^storage/?$ - [F,L,NC]
+    RewriteRule ^(artisan|composer\.json|composer\.lock|package\.json|package-lock\.json|vite\.config\.js|.*\.sql|.*\.log|.*\.md)$ - [F,L,NC]
+
+    # Forward all public web requests transparently into public/
+    RewriteRule ^(?!public/)(.*)$ public/$1 [L]
+</IfModule>

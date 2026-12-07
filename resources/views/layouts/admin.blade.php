@@ -11,28 +11,6 @@
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Instrument Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            dark: '#184233',
-                            active: '#285744',
-                            card: '#224E3D',
-                            text: '#8DAAA0',
-                            cream: '#FAF8F4',
-                            sage: '#EBF2EE',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         body {

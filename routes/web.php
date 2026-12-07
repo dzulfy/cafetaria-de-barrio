@@ -12,6 +12,7 @@ use App\Http\Controllers\MidtransController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PengeluaranController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\StorageFileController;
 use App\Http\Controllers\SyncController;
 use Illuminate\Support\Facades\Route;
 
@@ -170,3 +171,8 @@ Route::middleware(['auth', 'role:pelanggan', 'guest.session'])->prefix('pelangga
 });
 
 Route::get('/api/menu', [MenuController::class, 'index'])->name('api.menu');
+
+// Fallback route for public storage files on hosts without symlink support (e.g. InfinityFree)
+Route::get('/storage/{path}', StorageFileController::class)
+    ->where('path', '.*')
+    ->name('storage.public');
